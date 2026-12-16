@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{base}}/baju/{{baju}}"
+method: DELETE
+headers:
+  Accept: application/json
+  Authorization: Bearer {{admin}}
+scripts:
+  - type: afterResponse
+    code: pm.test('status 204', () => pm.response.to.have.status(204));
+    language: text/javascript
+order: 25000

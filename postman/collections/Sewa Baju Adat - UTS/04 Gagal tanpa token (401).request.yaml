@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{base}}/baju"
+method: GET
+headers:
+  Accept: application/json
+scripts:
+  - type: afterResponse
+    code: pm.test('status 401', () => pm.response.to.have.status(401));
+    language: text/javascript
+order: 4000

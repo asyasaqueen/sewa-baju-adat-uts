@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: a24d6902-6fd5-42e3-8c35-cdf498a8acd0
+
+cloudResources:
+  collections:
+    ../postman/collections/Sewa Baju Adat - UTS: 281b3eeb-e5c9-4889-8447-de6c97e38201
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{base}}/penyewaan/{{sewa}}/kembali"
+method: POST
+headers:
+  Accept: application/json
+  Authorization: Bearer {{admin}}
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"tanggal_kembali":"{{kembali}}"}'
+scripts:
+  - type: afterResponse
+    code: pm.test('status 422', () => pm.response.to.have.status(422));
+    language: text/javascript
+order: 22000

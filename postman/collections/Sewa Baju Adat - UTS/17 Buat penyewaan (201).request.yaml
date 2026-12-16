@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{base}}/penyewaan"
+method: POST
+headers:
+  Accept: application/json
+  Authorization: Bearer {{penyewa}}
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"tanggal_sewa":"{{mulai}}","tanggal_harus_kembali":"{{selesai}}","items":[{"baju_id":{{baju}},"jumlah":1}]}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 201', () => pm.response.to.have.status(201));
+      pm.collectionVariables.set('sewa', pm.response.json().id);
+    language: text/javascript
+  - type: beforeRequest
+    code: |-
+      const t = n => new Date(Date.now() + n*86400000).toISOString().slice(0,10);
+      pm.collectionVariables.set('mulai', t(1));
+      pm.collectionVariables.set('selesai', t(3));
+      pm.collectionVariables.set('baru', t(4));
+      pm.collectionVariables.set('kembali', t(6));
+    language: text/javascript
+order: 17000

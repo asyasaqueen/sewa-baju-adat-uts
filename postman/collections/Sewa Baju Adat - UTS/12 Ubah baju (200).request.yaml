@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{base}}/baju/{{baju}}"
+method: PUT
+headers:
+  Accept: application/json
+  Authorization: Bearer {{admin}}
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"harga_per_hari":60000}'
+scripts:
+  - type: afterResponse
+    code: pm.test('status 200', () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 12000

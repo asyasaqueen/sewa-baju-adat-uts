@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{base}}/baju"
+method: POST
+headers:
+  Accept: application/json
+  Authorization: Bearer {{penyewa}}
+  Content-Type: application/json
+body:
+  type: text
+  content: "{}"
+scripts:
+  - type: afterResponse
+    code: pm.test('status 403', () => pm.response.to.have.status(403));
+    language: text/javascript
+order: 15000

@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{base}}/baju/999999"
+method: GET
+headers:
+  Accept: application/json
+  Authorization: Bearer {{admin}}
+scripts:
+  - type: afterResponse
+    code: pm.test('status 404', () => pm.response.to.have.status(404));
+    language: text/javascript
+order: 14000
